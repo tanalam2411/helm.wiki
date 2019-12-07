@@ -16,4 +16,10 @@ roles:
   - dns
 ```
 
+---
 
+Encoding:
+- UTF-8
+- UTF-16
+- UTF-32
+  - Mandatory for JSON compatibility.
