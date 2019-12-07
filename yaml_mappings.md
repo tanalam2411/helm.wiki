@@ -6,5 +6,5 @@ Mappings:
 - No duplicate keys
 - Mapping can be nested
 
-[Example](yaml_essentials/hosts.yaml)
+[Example](https://github.com/tanalam2411/helm/blob/master/yaml_essentials/hosts.yaml)
 
