@@ -2,8 +2,16 @@
 
 ---
 #### YAML Essentials
-- [what is YAML?](https://github.com/tanalam2411/helm/wiki/yaml_what-is-yaml%3F)
-- [Syntax](https://github.com/tanalam2411/helm/wiki/yaml_syntax)
-- [styles](https://github.com/tanalam2411/helm/wiki/yaml_styles)
+- YAML Overview
+  - [what is YAML?](https://github.com/tanalam2411/helm/wiki/yaml_what-is-yaml%3F)
+  - [Syntax](https://github.com/tanalam2411/helm/wiki/yaml_syntax)
+  - [Styles](https://github.com/tanalam2411/helm/wiki/yaml_styles)
+- YAML Breakdown
+  - [Mappings](https://github.com/tanalam2411/helm/wiki/yaml_mappings)
+  - [Sequences](https://github.com/tanalam2411/helm/wiki/yaml_sequences)
+  - [Scalars](https://github.com/tanalam2411/helm/wiki/yaml_scalars)
+  - [Structures](https://github.com/tanalam2411/helm/wiki/yaml_structures)
+  - [Comments](https://github.com/tanalam2411/helm/wiki/yaml_comments)
+  - [Tags](
 ---
 #### Helm Deep Dive
