@@ -45,3 +45,5 @@ Not allowed:
 ```
 - No `:` after playbooks
 - Empty sequence
+
+For empty sequence we can use `- ""`.
