@@ -12,6 +12,7 @@
   - [Scalars](https://github.com/tanalam2411/helm/wiki/yaml_scalars)
   - [Structures](https://github.com/tanalam2411/helm/wiki/yaml_structures)
   - [Comments](https://github.com/tanalam2411/helm/wiki/yaml_comments)
-  - [Tags](
+  - [Tags](https://github.com/tanalam2411/helm/wiki/yaml_tags)
+  - [Anchors](https://github.com/tanalam2411/helm/wiki/yaml_anchors)
 ---
 #### Helm Deep Dive
