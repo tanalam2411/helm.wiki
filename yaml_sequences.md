@@ -6,19 +6,32 @@ Sequences:
 - Can be combined with mappings
   - "Mapping of sequences"
   - "Sequences of mappings"
+---
 
+- Mapping of Sequence:
 
-Block style:
-```yaml
-roles:
-  - webserver
-  - wp_database
-```
+  - Block style:
+    ```yaml
+    roles:
+      - webserver
+      - wp_database
+    ```
 
-Flow style:
-```yaml
-roles: [ webserver, wp_database ]
-```
+  - Flow style:
+    ```yaml
+    roles: [ webserver, wp_database ]
+    ```  
+
+- Sequence of Mappings:
+
+  ```yaml
+  datacenter:
+    - location: Philadelphia
+      cab: 13
+      cab_unit: 13
+  ```
+
+---
 - Cannot be:
   - Blank
   - Nested without mapping
