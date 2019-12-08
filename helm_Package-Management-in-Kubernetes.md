@@ -186,3 +186,84 @@ wordpress/
 
 7 directories, 41 files
 ```
+
+```bash
+$ rm -rf ./charts/mariadb/
+
+$ helm dep list
+NAME   	VERSION	REPOSITORY                                       	STATUS 
+mariadb	7.x.x  	https://kubernetes-charts.storage.googleapis.com/	missing
+
+$ helm dep update
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "bitnami" chart repository
+Update Complete. ⎈Happy Helming!⎈
+Saving 1 charts
+Downloading mariadb from repo https://kubernetes-charts.storage.googleapis.com/
+Deleting outdated charts
+
+$ ll ./charts/
+total 32
+drwxr-xr-x 2 tan tan  4096 Dec  8 11:22 ./
+drwxr-xr-x 4 tan tan  4096 Dec  8 11:22 ../
+-rw-r--r-- 1 tan tan 22060 Dec  8 11:22 mariadb-7.3.0.tgz
+
+
+$ helm dep list
+NAME   	VERSION	REPOSITORY                                       	STATUS
+mariadb	7.x.x  	https://kubernetes-charts.storage.googleapis.com/	ok    
+```
+
+```bash
+$ helm list
+NAME       	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART          	APP VERSION
+wordpress  	default  	1       	2019-12-07 19:24:18.902421987 +0530 IST	deployed	wordpress-8.0.1	5.3.0      
+wordpress-1	default  	2       	2019-12-07 19:43:29.073676976 +0530 IST	deployed	wordpress-8.0.1	5.3.0   
+
+$ helm delete wordpress-1
+release "wordpress-1" uninstalled
+
+$ helm list
+NAME     	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART          	APP VERSION
+wordpress	default  	1       	2019-12-07 19:24:18.902421987 +0530 IST	deployed	wordpress-8.0.1	5.3.0    
+
+
+wordpress$ helm install wordpress-1 .
+NAME: wordpress-1
+LAST DEPLOYED: Sun Dec  8 11:27:32 2019
+NAMESPACE: default
+STATUS: deployed
+REVISION: 1
+NOTES:
+1. Get the WordPress URL:
+
+  NOTE: It may take a few minutes for the LoadBalancer IP to be available.
+        Watch the status with: 'kubectl get svc --namespace default -w wordpress-1'
+  export SERVICE_IP=$(kubectl get svc --namespace default wordpress-1 --template "{{ range (index .status.loadBalancer.ingress 0) }}{{.}}{{ end }}")
+  echo "WordPress URL: http://$SERVICE_IP/"
+  echo "WordPress Admin URL: http://$SERVICE_IP/admin"
+
+2. Login with the following credentials to see your blog
+
+  echo Username: user
+  echo Password: $(kubectl get secret --namespace default wordpress-1 -o jsonpath="{.data.wordpress-password}" | base64 --decode)
+
+$ helm list
+NAME       	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART          	APP VERSION
+wordpress  	default  	1       	2019-12-07 19:24:18.902421987 +0530 IST	deployed	wordpress-8.0.1	5.3.0      
+wordpress-1	default  	1       	2019-12-08 11:27:32.51396584 +0530 IST 	deployed	wordpress-8.0.1	5.3.0
+```
+
+---
+Cleanup:
+```bash
+$ helm delete wordpress wordpress-1
+release "wordpress" uninstalled
+release "wordpress-1" uninstalled
+
+$ helm list
+NAME	NAMESPACE	REVISION	UPDATED	STATUS	CHART	APP VERSION
+
+$ kubectl get pod
+No resources found.
+```
